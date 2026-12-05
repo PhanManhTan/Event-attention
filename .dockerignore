@@ -1,5 +1,8 @@
 node_modules
-data
-test
-agentworks-docs
+backend/data
+backend/node_modules
 .git
+.kiro
+agentworks-docs
+docs
+*.log

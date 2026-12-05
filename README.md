@@ -19,6 +19,7 @@ A small self-contained app for running event check-ins with rotating personal QR
 ## Run (Node)
 
 ```
+cd backend
 npm install
 npm start
 ```
@@ -27,8 +28,10 @@ Open http://localhost:3000. First stop: sign up (organizer), then create an even
 
 ## Run (Docker Compose)
 
+From the repo root:
+
 ```
-docker compose up --build
+docker compose -f infra/docker-compose.yml up --build
 ```
 
 App on http://localhost:3000, data persisted in the `data` volume.
@@ -60,7 +63,7 @@ App on http://localhost:3000, data persisted in the `data` volume.
 ## Test
 
 ```
-npm test
+cd backend && npm test
 ```
 
 Runs a smoke test that boots the server on an ephemeral port with a temp data dir and exercises: signup/login (incl. wrong password), event creation (incl. auth gate), guest registration, QR rendering, current + previous window tokens, idempotent duplicate check-in, bad-token rejection, manual check-in by code and by name, status counts and chart series, confirmation email and 24 h reminder via the dev outbox log.

@@ -17,6 +17,7 @@ const store = new Store(path.join(DATA_DIR, 'db.json'));
 const app = express();
 
 app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, '..', 'frontend', 'public')));
 
 // ---------- helpers ----------
 
@@ -39,20 +40,7 @@ function page(title, body, opts = {}) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
-  h1, h2 { font-weight: 600; }
-  a { color: #06c; }
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-  th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; text-align: left; }
-  th { background: #f5f5f5; }
-  form p { margin: 0.5rem 0; }
-  input, button { font-size: 1rem; padding: 0.3rem 0.5rem; }
-  .ok { color: #070; } .warn { color: #a00; } .muted { color: #777; }
-  .qr { margin: 1rem 0; }
-  .pill { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 1rem; font-size: 0.85rem; }
-  .pill.in { background: #d4f5d4; } .pill.out { background: #f0f0f0; }
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <nav>${nav}<hr></nav>
