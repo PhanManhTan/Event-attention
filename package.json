@@ -1,0 +1,16 @@
+{
+  "name": "event-qr-checkin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event QR check-in with rotating tokens",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "nodemailer": "^10.6.3",
+    "qrcode": "^1.5.4"
+  }
+}
